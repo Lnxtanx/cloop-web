@@ -10,9 +10,9 @@ import { Website } from "@/pages/Website";
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
       <Route path="/" component={Website} />
-      {/* Fallback to 404 */}
+      <Route path="/privacy" component={() => <div className="p-10"><h1>Privacy Policy</h1><p>Your privacy is important to us.</p></div>} />
+      <Route path="/terms" component={() => <div className="p-10"><h1>Terms & Conditions</h1><p>By using our app, you agree to these terms.</p></div>} />
       <Route component={NotFound} />
     </Switch>
   );

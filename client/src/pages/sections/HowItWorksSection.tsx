@@ -12,52 +12,46 @@ const features = [
 ];
 
 const curriculums = [
-  { name: "State Board", width: "w-[398.73px]" },
-  { name: "CBSE", width: "w-auto" },
-  { name: "ICSE", width: "w-auto" },
-  { name: "IGCSE", width: "w-[263.57px]" },
-  { name: "JEE/NEET", width: "w-[324.39px]" },
+  { name: "State Board" },
+  { name: "CBSE" },
+  { name: "ICSE" },
+  { name: "IGCSE" },
+  { name: "JEE/NEET" },
 ];
 
 export const HowItWorksSection = (): JSX.Element => {
   return (
-    <section className="flex flex-col items-center gap-[70px] pt-[115px] pb-2.5 px-2.5 w-full bg-[linear-gradient(180deg,rgba(234,165,251,1)_0%,rgba(159,124,251,1)_100%)]">
-      <div className="flex flex-col max-w-[1437px] items-center justify-center gap-14">
-        <div className="flex flex-col max-w-[1245px] items-center gap-[21px]">
-          <h2 className="[font-family:'Inter',Helvetica] font-extrabold text-black text-[64px] text-center tracking-[0] leading-[50px]">
-            Why Cloop?
-          </h2>
-        </div>
+    <section id="features" className="flex flex-col items-center gap-10 lg:gap-[70px] py-20 px-5 w-full bg-[linear-gradient(180deg,rgba(234,165,251,1)_0%,rgba(159,124,251,1)_100%)]">
+      <div className="flex flex-col items-center gap-6">
+        <h2 className="font-extrabold text-black text-4xl lg:text-6xl text-center">
+          Why Cloop?
+        </h2>
       </div>
 
-      <Card className="inline-flex flex-col items-center gap-[24.99px] p-[24.99px] rounded-[74.96px] overflow-hidden shadow-[0px_9.99px_124.93px_#545454de] bg-[linear-gradient(136deg,rgba(255,255,255,1)_0%,rgba(210,174,255,1)_100%)] border-0">
-        <CardContent className="p-0">
-          <div className="[font-family:'Inter',Helvetica] font-bold text-black text-[50px] tracking-[0] leading-[124.9px]">
+      <Card className="max-w-[800px] w-full rounded-[40px] lg:rounded-[60px] shadow-2xl bg-white/90 border-0">
+        <CardContent className="p-8 lg:p-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
             {features.map((feature, index) => (
-              <div key={index}>
+              <div key={index} className="font-bold text-black text-xl lg:text-2xl leading-relaxed">
                 {feature}
-                {index < features.length - 1 && <br />}
               </div>
             ))}
           </div>
         </CardContent>
       </Card>
 
-      <div className="flex flex-col max-w-[1358.39px] items-center px-[33.79px] py-0 overflow-hidden">
-        <div className="flex flex-col items-center pt-[67.58px] pb-[40.55px] px-[54.07px] w-full">
-          <h3 className="[font-family:'Lexend',Helvetica] font-bold text-[#0c111c] text-[74.3px] text-center tracking-[0] leading-[94.6px]">
-            Curriculum Supported
-          </h3>
-        </div>
-
-        <div className="flex flex-wrap items-start justify-center gap-[12px_40.55px] pl-[40.55px] pr-[54.07px] py-[40.55px] w-full">
+      <div id="ai-tutor" className="flex flex-col items-center gap-10 mt-10">
+        <h3 className="font-bold text-[#0c111c] text-3xl lg:text-5xl text-center">
+          Curriculum Supported
+        </h3>
+        <div className="flex flex-wrap items-center justify-center gap-4">
           {curriculums.map((curriculum, index) => (
             <Badge
               key={index}
               variant="secondary"
-              className={`${curriculum.width} h-[108.13px] justify-center gap-[27.03px] px-[54.07px] py-0 bg-[#e5eaf4] rounded-[54.07px] flex items-center hover:bg-[#e5eaf4]`}
+              className="px-6 py-3 lg:px-10 lg:py-6 bg-[#e5eaf4] rounded-full hover:bg-[#d0d9e8] transition-colors"
             >
-              <span className="[font-family:'Lexend',Helvetica] font-medium text-[#0c111c] text-[47.3px] tracking-[0] leading-[71.0px]">
+              <span className="font-medium text-[#0c111c] text-xl lg:text-3xl">
                 {curriculum.name}
               </span>
             </Badge>
@@ -65,21 +59,14 @@ export const HowItWorksSection = (): JSX.Element => {
         </div>
       </div>
 
-      <div className="flex flex-col max-w-[1081.55px] items-center gap-[19.82px]">
-        <img
-          className="w-[133.07px] h-[130.24px]"
-          alt="Frame"
-          src="/figmaAssets/frame-1984079938.svg"
-        />
-
-        <h3 className="[font-family:'Inter',Helvetica] font-bold text-[#110c1c] text-[90.6px] text-center tracking-[0] leading-[99.1px] whitespace-nowrap">
+      <div className="flex flex-col max-w-[900px] items-center gap-6 mt-20">
+        <h3 className="font-bold text-[#110c1c] text-4xl lg:text-7xl text-center">
           Study Without Fear
         </h3>
-
-        <p className="[font-family:'Inter',Helvetica] font-bold text-white text-[56.6px] text-center tracking-[0] leading-[70.8px]">
-          "Your mistakes are 100% private. We provide a safe space to fail,
+        <p className="font-bold text-white text-xl lg:text-3xl text-center leading-relaxed italic">
+          &quot;Your mistakes are 100% private. We provide a safe space to fail,
           learn, and improve all while tracking your predicted score. No
-          judgment, only razor sharp focus on improving grades."
+          judgment, only razor sharp focus on improving grades.&quot;
         </p>
       </div>
     </section>
