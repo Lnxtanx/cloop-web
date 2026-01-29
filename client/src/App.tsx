@@ -6,13 +6,23 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
 import { Website } from "@/pages/Website";
+import { Privacy } from "@/pages/Privacy";
+import { Terms } from "@/pages/Terms";
+import { Contact } from "@/pages/Contact";
+import { About } from "@/pages/About";
+
+import { Support } from "@/pages/Support";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Website} />
-      <Route path="/privacy" component={() => <div className="p-10"><h1>Privacy Policy</h1><p>Your privacy is important to us.</p></div>} />
-      <Route path="/terms" component={() => <div className="p-10"><h1>Terms & Conditions</h1><p>By using our app, you agree to these terms.</p></div>} />
+      <Route path="/privacy" component={Privacy} />
+      <Route path="/terms" component={Terms} />
+      <Route path="/contact" component={Contact} />
+      <Route path="/about" component={About} />
+
+      <Route path="/support" component={Support} />
       <Route component={NotFound} />
     </Switch>
   );

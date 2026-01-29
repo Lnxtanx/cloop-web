@@ -4,38 +4,12 @@ import { Card, CardContent } from "@/components/ui/card";
 export const WhyChooseUsSection = (): JSX.Element => {
   return (
     <section className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-[70px] px-5 py-10 lg:py-[50px] w-full min-h-[600px] lg:min-h-screen bg-[linear-gradient(180deg,rgba(234,165,251,1)_0%,rgba(159,124,251,1)_100%)]">
-      <div className="relative w-full max-w-[320px] lg:w-[368px] aspect-[368/706]">
-        <div className="relative w-full h-full">
-          <div className="absolute inset-0 bg-[#91919166] rounded-[40px] lg:rounded-[50px] overflow-hidden">
-            <div className="relative h-full">
-              <img
-                className="w-full h-full object-contain p-2"
-                alt="Phone UI"
-                src="/figmaAssets/whatsapp-image-2026-01-17-at-10-03-57-am-1.png"
-              />
-              <Card className="absolute top-[20%] left-[-10%] right-[-10%] shadow-2xl bg-[#e4e4e6] border-0 rounded-2xl scale-75 lg:scale-100">
-                <CardContent className="p-4">
-                  <h3 className="font-extrabold text-[#443e4b] text-sm lg:text-[17.2px] mb-2">Predicted Score</h3>
-                  <div className="bg-white p-3 rounded-xl">
-                    <div className="h-8 bg-gray-100 rounded-full overflow-hidden flex">
-                      <div className="w-[75%] bg-[#ff979b] flex items-center justify-end pr-2 text-red-600 font-bold text-xs">75</div>
-                      <div className="w-[13%] bg-[#d8ff8d] flex items-center justify-center text-green-700 font-bold text-xs">88</div>
-                    </div>
-                    <div className="flex justify-between mt-1 text-[10px] font-semibold text-gray-600">
-                      <span>Current Level</span>
-                      <span>Best Possible</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-          <img
-            className="w-full h-full absolute inset-0 object-contain pointer-events-none"
-            alt="Phone Frame"
-            src="/figmaAssets/phone.png"
-          />
-        </div>
+      <div className="relative w-full max-w-[420px] lg:w-[480px] aspect-[368/706] hidden lg:block">
+        <img
+          src="/1.png"
+          alt="Real Time Score Predictor"
+          className="w-full h-full object-contain"
+        />
       </div>
 
       <div className="flex flex-col w-full max-w-[700px] items-start justify-center gap-5 lg:gap-7">
@@ -49,23 +23,61 @@ export const WhyChooseUsSection = (): JSX.Element => {
           real time scores and increase your grades.
         </p>
 
+        <div className="block lg:hidden relative w-full max-w-[320px] md:max-w-[420px] mx-auto aspect-[368/706] mb-6">
+          <img
+            src="/1.png"
+            alt="Real Time Score Predictor"
+            className="w-full h-full object-contain"
+          />
+        </div>
+
         <div className="flex flex-col gap-4">
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-4 justify-center lg:justify-start w-full">
             <a
               href="https://play.google.com/store"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-[180px] lg:w-[220px] transition-transform hover:scale-105"
+              className="relative w-[200px] h-[59px] bg-black rounded-[7.4px] overflow-hidden border-[1.48px] border-solid border-[#a6a6a6] block hover:scale-105 transition-transform"
+              aria-label="Get it on Google Play"
             >
-              <img src="/figmaAssets/google-play-1.svg" alt="Google Play" className="w-full h-auto" />
+              <img
+                className="absolute w-[62.80%] h-[42.58%] top-[42.62%] left-[30.40%]"
+                alt="Google play"
+                src="/figmaAssets/google-play.svg"
+              />
+              <img
+                className="absolute w-[28.78%] h-[15.67%] top-[16.91%] left-[30.56%]"
+                alt="Get it on"
+                src="/figmaAssets/get-it-on-3.svg"
+              />
+              <img
+                className="absolute top-[11px] left-[15px] w-[34px] h-[38px]"
+                alt="Google play logo"
+                src="/figmaAssets/google-play-logo-1.png"
+              />
             </a>
             <a
               href="https://apple.com/app-store"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-[165px] lg:w-[200px] transition-transform hover:scale-105"
+              className="relative w-[185px] h-[59px] bg-[#0c0d10] rounded-[10.37px] border-[1.48px] border-solid border-[#a6a6a6] block hover:scale-105 transition-transform"
+              aria-label="Download on the App Store"
             >
-              <img src="/figmaAssets/app-store-2.svg" alt="App Store" className="w-full h-auto" />
+              <img
+                className="absolute w-[62.56%] h-[39.30%] top-[44.43%] left-[28.71%]"
+                alt="App store"
+                src="/figmaAssets/app-store-2.svg"
+              />
+              <img
+                className="absolute w-[57.63%] h-[15.93%] top-[21.04%] left-[29.71%]"
+                alt="Download on the"
+                src="/figmaAssets/download-on-the-2.svg"
+              />
+              <img
+                className="absolute w-[14.76%] h-[54.44%] top-[21.80%] left-[8.31%]"
+                alt="Apple logo"
+                src="/figmaAssets/apple-logo.svg"
+              />
             </a>
           </div>
         </div>

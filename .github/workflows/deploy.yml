@@ -1,0 +1,58 @@
+name: Deploy to AWS EC2
+
+on:
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+
+    - name: Install Dependencies
+      run: npm ci
+
+    - name: Build Application
+      run: npm run build
+
+    - name: Copy Files to EC2
+      uses: appleboy/scp-action@v0.1.7
+      with:
+        host: ${{ secrets.EC2_HOST }}
+        username: ${{ secrets.EC2_USERNAME }}
+        key: ${{ secrets.EC2_SSH_KEY }}
+        source: "dist/,package.json,package-lock.json"
+        target: "/home/${{ secrets.EC2_USERNAME }}/app"
+
+    - name: Deploy & Restart
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.EC2_HOST }}
+        username: ${{ secrets.EC2_USERNAME }}
+        key: ${{ secrets.EC2_SSH_KEY }}
+        script: |
+          # Navigate to app directory
+          cd /home/${{ secrets.EC2_USERNAME }}/app
+
+          # Install production dependencies only
+          npm ci --production
+
+          # Restart application using PM2
+          # Check if app is already running, if so restart, else start
+          if pm2 list | grep -q "cloop-app"; then
+            pm2 restart cloop-app
+          else
+            pm2 start dist/index.js --name "cloop-app"
+          fi
+          
+          # Save PM2 list so it restarts on reboot
+          pm2 save

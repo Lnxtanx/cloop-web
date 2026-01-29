@@ -9,9 +9,10 @@ const quickLinks = [
 ];
 
 const companyLinks = [
-  { label: "About", href: "#about" },
-  { label: "Careers", href: "#careers" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/about" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms & Conditions", href: "/terms" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const socialLinks = [
@@ -34,17 +35,55 @@ export const HeroSection = (): JSX.Element => {
         <h1 className="text-4xl lg:text-6xl font-bold mb-10 leading-tight">
           Join 10,000+ students who are improving their grades with Cloop&apos;s Score Predictor.
         </h1>
-        
+
         <p className="text-xl lg:text-2xl mb-12 max-w-[800px] mx-auto opacity-90">
           Choose a plan that fits your needs. Start with a 7-day free trial and explore all the features.
         </p>
 
         <div className="flex flex-wrap justify-center gap-6 mb-16">
-          <a href="https://play.google.com" target="_blank" rel="noopener" className="w-[200px] hover:scale-105 transition-transform">
-            <img src="/figmaAssets/google-play-3.svg" alt="Google Play" className="w-full" />
+          <a
+            href="https://play.google.com"
+            target="_blank"
+            rel="noopener"
+            className="relative w-[200px] h-[59px] bg-black rounded-[7.4px] overflow-hidden border-[1.48px] border-solid border-[#a6a6a6] block hover:scale-105 transition-transform"
+          >
+            <img
+              className="absolute w-[62.80%] h-[42.58%] top-[42.62%] left-[30.40%]"
+              alt="Google play"
+              src="/figmaAssets/google-play.svg"
+            />
+            <img
+              className="absolute w-[28.78%] h-[15.67%] top-[16.91%] left-[30.56%]"
+              alt="Get it on"
+              src="/figmaAssets/get-it-on-3.svg"
+            />
+            <img
+              className="absolute top-[11px] left-[15px] w-[34px] h-[38px]"
+              alt="Google play logo"
+              src="/figmaAssets/google-play-logo-1.png"
+            />
           </a>
-          <a href="https://apple.com" target="_blank" rel="noopener" className="w-[185px] hover:scale-105 transition-transform">
-            <img src="/figmaAssets/app-store.svg" alt="App Store" className="w-full" />
+          <a
+            href="https://apple.com"
+            target="_blank"
+            rel="noopener"
+            className="relative w-[185px] h-[59px] bg-[#0c0d10] rounded-[10.37px] border-[1.48px] border-solid border-[#a6a6a6] block hover:scale-105 transition-transform"
+          >
+            <img
+              className="absolute w-[62.56%] h-[39.30%] top-[44.43%] left-[28.71%]"
+              alt="App store"
+              src="/figmaAssets/app-store-2.svg"
+            />
+            <img
+              className="absolute w-[57.63%] h-[15.93%] top-[21.04%] left-[29.71%]"
+              alt="Download on the"
+              src="/figmaAssets/download-on-the-2.svg"
+            />
+            <img
+              className="absolute w-[14.76%] h-[54.44%] top-[21.80%] left-[8.31%]"
+              alt="Apple logo"
+              src="/figmaAssets/apple-logo.svg"
+            />
           </a>
         </div>
       </div>
@@ -78,9 +117,9 @@ export const HeroSection = (): JSX.Element => {
             <ul className="flex flex-col gap-4">
               {companyLinks.map((link) => (
                 <li key={link.label}>
-                  <button className="text-gray-600 hover:text-[#8d33ff] transition-colors text-lg">
+                  <Link href={link.href} className="text-gray-600 hover:text-[#8d33ff] transition-colors text-lg">
                     {link.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
