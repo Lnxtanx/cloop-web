@@ -1,34 +1,7 @@
-import { Separator } from "@/components/ui/separator";
 import { Link } from "wouter";
-
-const quickLinks = [
-  { label: "Home", href: "/" },
-  { label: "Features", href: "#features" },
-  { label: "AI Tutor", href: "#ai-tutor" },
-  { label: "Pricing", href: "#pricing" },
-];
-
-const companyLinks = [
-  { label: "About", href: "/about" },
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms & Conditions", href: "/terms" },
-  { label: "Contact", href: "/contact" },
-];
-
-const socialLinks = [
-  { icon: "/figmaAssets/logos-facebook.svg", label: "Facebook", href: "#" },
-  { icon: "/figmaAssets/group.png", label: "Instagram", href: "#" },
-  { icon: "/figmaAssets/skill-icons-twitter.svg", label: "Twitter", href: "#" },
-];
+import { Footer } from "./Footer";
 
 export const HeroSection = (): JSX.Element => {
-  const scrollTo = (id: string) => {
-    if (id.startsWith('#')) {
-      const element = document.getElementById(id.replace('#', ''));
-      if (element) element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <section id="pricing" className="flex flex-col items-center w-full bg-white">
       <div className="w-full max-w-[1440px] px-5 lg:px-20 py-20 bg-[linear-gradient(137deg,rgba(104,59,218,1)_0%,rgba(180,129,230,1)_100%)] rounded-b-[40px] shadow-xl text-center text-white">
@@ -80,7 +53,7 @@ export const HeroSection = (): JSX.Element => {
               src="/figmaAssets/download-on-the-2.svg"
             />
             <img
-              className="absolute w-[14.76%] h-[54.44%] top-[21.80%] left-[8.31%]"
+              className="absolute top-[12px] left-[16px] w-[30px] h-[34px]"
               alt="Apple logo"
               src="/figmaAssets/apple-logo.svg"
             />
@@ -88,69 +61,7 @@ export const HeroSection = (): JSX.Element => {
         </div>
       </div>
 
-      <footer className="w-full max-w-[1200px] px-5 py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
-          <div className="flex flex-col gap-6">
-            <div className="w-[180px] h-[60px] bg-[#e9a4fa] rounded-2xl flex items-center justify-center p-2">
-              <img src="/figmaAssets/logo-1.png" alt="Logo" className="max-h-full" />
-            </div>
-            <p className="text-gray-600 text-lg leading-relaxed">
-              Transform your learning with AI-Powered personalized tutoring. Practice smarter and ace your exams with confidence.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-6">
-            <h2 className="text-2xl font-bold text-gray-900">Quick Links</h2>
-            <ul className="flex flex-col gap-4">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <button onClick={() => scrollTo(link.href)} className="text-gray-600 hover:text-[#8d33ff] transition-colors text-lg">
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-col gap-6">
-            <h2 className="text-2xl font-bold text-gray-900">Company</h2>
-            <ul className="flex flex-col gap-4">
-              {companyLinks.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className="text-gray-600 hover:text-[#8d33ff] transition-colors text-lg">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-col gap-6">
-            <h2 className="text-2xl font-bold text-gray-900">Connect</h2>
-            <div className="flex flex-col gap-4">
-              {socialLinks.map((social) => (
-                <a key={social.label} href={social.href} className="flex items-center gap-3 text-gray-600 hover:text-[#8d33ff] transition-colors text-lg">
-                  <img src={social.icon} alt={social.label} className="w-6 h-6" />
-                  {social.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <Separator className="mb-10" />
-
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <nav className="flex gap-8 text-gray-900 font-semibold">
-            <Link href="/privacy" className="hover:text-[#8d33ff]">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-[#8d33ff]">Terms & Conditions</Link>
-            <Link href="/support" className="hover:text-[#8d33ff]">Support</Link>
-          </nav>
-          <p className="text-gray-600 text-lg">
-            © Copyright 2026, All Rights Reserved
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </section>
   );
 };
